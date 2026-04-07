@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axiosInstance from "../utils/axiosInstance";
 import { Link, useNavigate } from "react-router-dom";
+import { BATCH_OPTIONS, DOMAINS } from "../constants/portal";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -14,7 +15,9 @@ export default function RegisterPage() {
     usn: "",
     username: "",
     password: "",
-    domain: "Java Full Stack",
+    email: "",
+    domain: DOMAINS[0],
+    batchId: BATCH_OPTIONS[0].id,
   });
 
   const handleChange = (e) => {
@@ -125,7 +128,40 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-gray-400 text-xs uppercase tracking-wider font-semibold mb-1 ml-1">Domain Path</label>
+            <label className="block text-gray-400 text-xs uppercase tracking-wider font-semibold mb-1 ml-1">Email (optional)</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="you@college.edu"
+              onChange={handleChange}
+              value={form.email}
+              className="w-full p-3 rounded-lg bg-[#0f172a]/80 text-white border border-[#334155] focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 transition-all placeholder-gray-600"
+            />
+          </div>
+
+          <div>
+            <label className="block text-gray-400 text-xs uppercase tracking-wider font-semibold mb-1 ml-1">Internship batch (4 months)</label>
+            <div className="relative">
+              <select
+                name="batchId"
+                onChange={handleChange}
+                value={form.batchId}
+                className="w-full p-3 rounded-lg bg-[#0f172a]/80 text-white border border-[#334155] focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 transition-all appearance-none cursor-pointer"
+              >
+                {BATCH_OPTIONS.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.label}
+                  </option>
+                ))}
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-gray-400 text-xs uppercase tracking-wider font-semibold mb-1 ml-1">Domain</label>
             <div className="relative">
               <select
                 name="domain"
@@ -133,9 +169,11 @@ export default function RegisterPage() {
                 value={form.domain}
                 className="w-full p-3 rounded-lg bg-[#0f172a]/80 text-white border border-[#334155] focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 transition-all appearance-none cursor-pointer"
               >
-                <option>Java Full Stack</option>
-                <option>Embedded</option>
-                <option>Python Data Science</option>
+                {DOMAINS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
               </select>
               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
                 <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>

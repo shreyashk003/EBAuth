@@ -26,13 +26,13 @@ export default function LoginPage() {
     
     try {
       const res = await axiosInstance.post("/login", data);
-      // Execute context login
-      login(res.data.user, res.data.token);
-      
-      // The ProtectedRoute/App logic handles redirection automatically now via the Navigate components,
-      // but we can also manually navigate if we want a smoother fallback:
-      if (res.data.user.role === "admin") navigate("/admin");
-      else if (res.data.user.role === "mentor") navigate("/mentor");
+      const profile = await login(res.data.token);
+      if (!profile) {
+        setErrorMsg("Login succeeded but profile could not be loaded.");
+        return;
+      }
+      if (profile.role === "admin") navigate("/admin");
+      else if (profile.role === "mentor") navigate("/mentor/students");
       else navigate("/dashboard");
     } catch (err) {
       setErrorMsg(err.response?.data?.message || "Login failed due to server error");

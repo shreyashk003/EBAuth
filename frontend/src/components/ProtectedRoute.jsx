@@ -20,7 +20,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     // If role doesn't match, send back to their respective dash
     if (user.role === 'admin') return <Navigate to="/admin" replace />;
-    if (user.role === 'mentor') return <Navigate to="/mentor" replace />;
+    if (user.role === "mentor") return <Navigate to="/mentor/students" replace />;
     return <Navigate to="/dashboard" replace />;
   }
 

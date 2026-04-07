@@ -25,10 +25,20 @@ export const AuthProvider = ({ children }) => {
     fetchUser();
   }, []);
 
-  const login = (userData, token) => {
+  const login = async (token) => {
     localStorage.setItem("token", token);
-    localStorage.setItem("role", userData.role);
-    setUser(userData);
+    try {
+      const res = await axiosInstance.get("/user");
+      setUser(res.data);
+      localStorage.setItem("role", res.data.role);
+      return res.data;
+    } catch (error) {
+      console.error("Failed to load profile after login", error);
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+      setUser(null);
+      return null;
+    }
   };
 
   const logout = () => {

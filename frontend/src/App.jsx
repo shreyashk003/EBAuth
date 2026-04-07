@@ -4,7 +4,11 @@ import LoginPage from "./components/LoginPage";
 import RegisterPage from "./components/RegisterPage";
 import Dashboard from "./components/Dashboard";
 import AdminPanel from "./components/AdminPanel";
-import MentorPanel from "./components/MentorPanel";
+import MentorLayout from "./components/mentor/MentorLayout";
+import MentorStudents from "./components/mentor/MentorStudents";
+import MentorAttendance from "./components/mentor/MentorAttendance";
+import MentorResults from "./components/mentor/MentorResults";
+import MentorQuestionUpload from "./components/mentor/MentorQuestionUpload";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function AppRoutes() {
@@ -20,7 +24,25 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={user ? <Navigate to={user.role === "admin" ? "/admin" : user.role === "mentor" ? "/mentor" : "/dashboard"} replace /> : <LoginPage />} />
+      <Route
+        path="/"
+        element={
+          user ? (
+            <Navigate
+              to={
+                user.role === "admin"
+                  ? "/admin"
+                  : user.role === "mentor"
+                    ? "/mentor/students"
+                    : "/dashboard"
+              }
+              replace
+            />
+          ) : (
+            <LoginPage />
+          )
+        }
+      />
       <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage />} />
 
       <Route 
@@ -39,14 +61,20 @@ function AppRoutes() {
           </ProtectedRoute>
         } 
       />
-      <Route 
-        path="/mentor" 
+      <Route
+        path="/mentor"
         element={
           <ProtectedRoute allowedRoles={["mentor"]}>
-            <MentorPanel />
+            <MentorLayout />
           </ProtectedRoute>
-        } 
-      />
+        }
+      >
+        <Route index element={<Navigate to="students" replace />} />
+        <Route path="students" element={<MentorStudents />} />
+        <Route path="attendance" element={<MentorAttendance />} />
+        <Route path="results" element={<MentorResults />} />
+        <Route path="questions" element={<MentorQuestionUpload />} />
+      </Route>
     </Routes>
   );
 }
